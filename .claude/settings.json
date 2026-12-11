@@ -1,7 +1,11 @@
 {
   "extraKnownMarketplaces": {
     "idea-to-code": {
-      "source": { "source": "github", "repo": "emil-jacero/idea-to-code" }
+      "source": {
+        "source": "github",
+        "repo": "emil-jacero/idea-to-code",
+        "ref": "stable"
+      }
     }
   },
   "enabledPlugins": {
