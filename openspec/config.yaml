@@ -13,7 +13,6 @@ context: |
   and the same report. OpenSpec never writes that file.
 
   Owner gates: apply them with the `idea-to-code:owner-gate` skill.
-  Checks before a commit: `task check:commit`. It runs before every commit except a tests commit.
 
   # opm: OpenSpec context
 
