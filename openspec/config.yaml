@@ -35,7 +35,7 @@ context: |
   - A decision of ADR size lands in `adr/` (use `adr/TEMPLATE.md`) before the change is archived.
   - Cite an enhancement as `Enhancement NNNN` beside a reason in words; never an id alone and
     never a decision or question number.
-  - Delivery is by PR; the archive commit rides the implementing PR. Never push to `main`.
+  - Delivery is by PR. Never push to `main`.
 
 rules:
   proposal:
@@ -44,25 +44,72 @@ rules:
     - State the commit type of the PR title and whether it releases.
     - "Never add a Capabilities section and never create a `specs/` directory; the change's `.openspec.yaml` MUST carry `skip_specs: true`."
     - "If the change delivers a line of an enhancement's `tasks.md`, add `## Enhancement` with one line `Delivers NNNN, task X.Y.` per task; otherwise `None.`."
+    # Flow: user stories.
+    - "Add a `## User stories` list of at most about seven lines, one story per line:
+      `As a <actor>, I want <feature>, so that <benefit>`. A change with no user-visible
+      behaviour has no list."
   design:
     - "Focus: HOW the pages or records are structured, and why."
     - Use RFC 2119 keywords (MUST, SHOULD, MAY) for constraints.
     - MUST include a "Durable decisions" section; write "None." when empty.
     - Name every page, folder and ADR the change touches.
+    # Flow: the Slices section. The build reads it, slice by slice.
+    - "End the design with a `## Slices` section. It holds one block per slice, headed
+      `### S<n>: <name>`, with exactly six fields, one per line: `Delivers:` (the scenarios the
+      slice makes true), `Seam:` (the name of each row of the seam map that its tests go through,
+      word for word, with a semicolon between two names), `May affect:` (the paths of the
+      existing test files that the slice may break, or `none`), `Depends on:` (the slices it
+      needs first, or `none`), `Done when:` (one checkable sentence, which gets a test too) and
+      `Evidence:` (each evidence file the slice rests on, as a path inside the change folder with
+      what it settles and the words `outside tool` where it fits, or `none`)."
+    # Flow: the four sections of the design.
+    - "Before the `## Slices` section, write four sections in this order: `## Seam map`,
+      `## Interface sheet`, `## Libraries` and `## Docs`. The first line of each names the level
+      that settled it. `skills/idea/SECTIONS.md` of the Idea to Code plugin gives the form of each."
+    - "Every slice is a real slice that leaves the tests green. None is a try-out or a spike:
+      an open assumption is settled before the change is proposed."
+    - "A small change (one repo, at most two task sections) needs no Slices section, and may
+      have no design at all. A small change that adds a library or changes a version has a
+      design with the Libraries section."
+    - "A `Done when:` line covers each user story."
   tasks:
-    - "Group tasks into `## N.` sections. Each section ends green under `task check`. Write no task for a commit: the build commits each slice itself."
+    - "Each section ends green under `task check`."
     - Include a task that lands each durable decision from design.md in an ADR or in `docs/STYLE.md`.
-    - "No delivery operation belongs in tasks.md: no commit, no push, no PR, no tag, no release."
+    # Flow: one task section per slice.
+    - "Write one `## N.` section per slice: section N holds every task of slice S<n> and
+      nothing else. Number the tasks N.1, N.2 and so on."
+    - "Put an extra line of a section directly under its `## N.` heading, never as a plain line
+      after a checkbox."
+    # Flow: the seam of a change with no Slices section.
+    - "In a change with no Slices section, put each slice's seam on a `Seam:` line
+      directly under its `## N.` heading."
+    - "In a change with no Slices section, put the `Evidence:` line of each slice directly under
+      its `## N.` heading, after the `Seam:` line."
+    - "Write no task for a commit, a push, a pull request, a tag or a release. The build makes
+      the commits, and a slice closes with its code commit."
+    # Flow: the red check of the build decides why a new test fails.
+    - "A task that adds tests names the scenarios they cover, and never says how or why a test
+      fails: the build's red check decides that."
 
 operations:
   apply:
     guidance:
-      - "Work section by section. Before you check the last box of a section, run `task check` on the whole tree."
-      - "Work on the working branch. If the run started on main, create a branch first; never commit to main."
+      - "Work slice by slice. Before you check the last box of a slice, run `task check` on the whole tree."
+      - "If the run started on main, create a branch first."
+      # Flow: the build. A request in words loads the build command.
+      - "The `/idea-to-code:build` command builds the change with the
+        `idea-to-code:slice-build` skill: slice by slice, tests first, each slice by fresh
+        sub-agents. A slice closes with its code commit."
+      - "A request in words to build, apply or implement an OpenSpec change, or to work through
+        its tasks, loads `idea-to-code:build` and never `openspec-apply-change`."
+      - "Commit only on the working branch, never on the default branch. The build pushes nothing
+        and opens no pull request."
   archive:
     guidance:
       - "Archive with `--skip-specs`: this workspace has no specs and the change declares skip_specs. Never let archive create an openspec/specs/ directory."
       - "Before archiving, read design.md's Durable decisions section. Every entry marked for promotion MUST already be landed in `adr/` or `docs/STYLE.md`."
+      # Flow: the archive.
+      - "The archive commit goes into the change's own pull request."
 
 # Keep the generated skills in this repo; stops openspec update from asking.
 skillsScope: project

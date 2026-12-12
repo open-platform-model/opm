@@ -113,7 +113,7 @@ If a spec introduces a new concept, it must justify why existing primitives are 
 
 All changes MUST be kept tiny. Small, incremental, independently verifiable steps are required.
 
-- If a request is too large, it must be split into smaller sequential tasks
+- Split a request into sequential changes only when a section cannot end green on its own; there is no cap on the number of sections
 - Tiny changes produce focused, atomic commits
 - A single commit should ideally address one specific concern
 
@@ -123,9 +123,9 @@ This applies to both spec work and Taskfile automation. Large bundled changes hi
 
 Before beginning any implementation, the scope of the request MUST be evaluated against the small-batch principle.
 
-If the request is too large, the required response is:
+If a section cannot end green on its own, the required response is:
 
-> "🛑 **Scope Warning**: This request is too large for a single safe iteration. I suggest we split it into the following smaller steps: [list 2-3 logical, tiny steps]. Should we start with step 1?"
+> "🛑 **Scope Warning**: This request does not cut into sections that each end green. I suggest we split it into the following changes: [list the changes, each a set of sections that end green]. Should we start with the first?"
 
 ---
 
