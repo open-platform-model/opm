@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.4](https://github.com/open-platform-model/opm/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-17)
+
+
+### Documentation
+
+* **site:** run the quickstart again and name releases by placeholder ([#57](https://github.com/open-platform-model/opm/issues/57)) ([3284c8f](https://github.com/open-platform-model/opm/commit/3284c8fc0e3583af48d23b3ecbd26815034eef3e))
+
 ## [1.0.0-beta.3](https://github.com/open-platform-model/opm/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-10-21)
 
 
