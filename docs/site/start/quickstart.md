@@ -15,9 +15,9 @@ The quickstart has three parts:
 
 ## Before you begin
 
-- The `opm` CLI, [v1.0.0-beta.12](https://github.com/open-platform-model/cli/releases/tag/v1.0.0-beta.12). See [Install the CLI](/docs/start/install-the-cli/).
+- The `opm` CLI, [v{{opm:cli.version}}](https://github.com/open-platform-model/cli/releases/tag/v{{opm:cli.version}}). See [Install the CLI](/docs/start/install-the-cli/).
 - Network access to `ghcr.io`, where the OPM templates, catalogs and modules are published.
-- For steps 6 to 9: [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) v0.32.0, [Docker](https://docs.docker.com/get-started/get-docker/) or [Podman](https://podman.io/docs/installation) to run it, and [kubectl](https://kubernetes.io/docs/tasks/tools/).
+- For steps 6 to 9: [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) v0.33.0, [Docker](https://docs.docker.com/get-started/get-docker/) or [Podman](https://podman.io/docs/installation) to run it, and [kubectl](https://kubernetes.io/docs/tasks/tools/).
 
 ## 1. Configure OPM
 
@@ -48,7 +48,7 @@ cd hello
 The output of the first command should look similar to this:
 
 ```text
-Scaffolded example.com/modules/hello@v0 from opmodel.dev/templates/standard@v1 v1.0.4
+Scaffolded example.com/modules/hello@v0 from opmodel.dev/templates/standard@v1 v1.0.7
 
 hello/                        Module directory
   components.cue
@@ -98,10 +98,10 @@ INFO m:hello: ✔ Version matches path major        0.1.0
 INFO m:hello: ✔ Values satisfy #config            debugValues
 INFO m:hello: ✔ Module config valid
 INFO Building synthetic instance "hello-debug" for module "hello"
-INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.6.0; generated module /home/you/.opm/cache/platforms/57a93178…)
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.6.0
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.6.0
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.6.0
+INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.9.0
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.9.0
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.9.0
 INFO m:hello: r:Deployment/default/hello-debug-web              ✓ valid
 INFO m:hello: r:Service/default/hello-debug-web                 ✓ valid
 INFO m:hello: ✔ Module valid (2 resources)
@@ -119,7 +119,7 @@ The output should look similar to this, shortened:
 
 ```text
 INFO Building synthetic instance "hello-debug" for module "hello"
-INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.6.0; generated module /home/you/.opm/cache/platforms/57a93178…)
+INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
 ...
 apiVersion: v1
 kind: Service
@@ -157,7 +157,7 @@ opm instance init shop opmodel.dev/modules/web_app -n default
 The output should look similar to this:
 
 ```text
-INFO Resolved opmodel.dev/modules/web_app -> v1 1.0.5 (highest major on core v2)
+INFO Resolved opmodel.dev/modules/web_app -> v1 1.1.0 (highest major on core v1)
 Values template: debugValues (module declares no initValues; review before deploying)
 Initialized instance shop/
   cue.mod/module.cue
@@ -177,8 +177,8 @@ package instance
 values: {
 	image: {
 		repository: "nginx"
-		tag:        "1.27"
-		digest:     ""
+		tag:        "1.30.5"
+		digest:     "sha256:0623fd2455fb2bb0bc2ba7038817adcf7805d0790f78af91de33389d50774385"
 	}
 	replicas:    1
 	port:        80
@@ -195,10 +195,10 @@ opm instance vet shop/instance.cue
 The output should look similar to this:
 
 ```text
-INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.4.4; generated module /home/you/.opm/cache/platforms/0a7c1dd9…)
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.4.4
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.4.4
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.4.4
+INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.9.0
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.9.0
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.9.0
 INFO m:shop: r:Deployment/default/shop-web                     ✓ valid
 INFO m:shop: r:Service/default/shop-web                        ✓ valid
 INFO m:shop: ✔ Instance valid (2 resources)
@@ -225,7 +225,7 @@ INFO r:CustomResourceDefinition/moduleinstances.opmodel.dev  + created
 INFO r:CustomResourceDefinition/modulepackages.opmodel.dev  + created
 INFO r:CustomResourceDefinition/platforms.opmodel.dev  + created
 INFO r:CustomResourceDefinition/transformerregistrations.opmodel.dev  + created
-✔ opm-controller CRDs (v1.0.0-beta.9) installed from module 0.1.0, carried in this CLI
+✔ opm-controller CRDs (v{{opm:opm-controller.version}}) installed from module 0.2.2, carried in this CLI
 ```
 
 `opm` records what it deploys in a ModuleInstance resource, so the cluster needs the OPM resource definitions. No controller runs. See [Who owns an instance](/docs/concepts/who-owns-an-instance/).
@@ -240,7 +240,7 @@ The output should look similar to this, shortened:
 
 ```text
 WARN cluster Platform not used (no Platform CR in the cluster) — rendering against the instance's own deps
-INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.4.4; generated module /home/you/.opm/cache/platforms/0a7c1dd9…)
+INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
 ...
 INFO m:shop: applying 2 resources
 INFO m:shop: r:Service/default/shop-web                        + created
@@ -259,18 +259,18 @@ The output should look similar to this:
 
 ```text
 Instance:    shop
-Version:    v1.0.5
+Version:    v1.1.0
 Owner:      cli
 Namespace:  default
 Status:     Ready
 Resources:  2 total (2 ready)
 
 KIND         NAME       COMPONENT   STATUS    AGE
-Deployment   shop-web   web         Ready     30s
-Service      shop-web   web         Applied   30s
+Deployment   shop-web   web         Ready     7s
+Service      shop-web   web         Applied   7s
 ```
 
-Right after the apply, the Deployment can show `NotReady` for about half a minute, while the image is pulled and its pods start. Run the command again after that.
+Right after the apply, the Deployment can show `NotReady` while the image is pulled and its pods start. Run the command again after that.
 
 The cluster has no Platform, so `opm` warned and rendered against the instance's own catalogs, as in step 5. `opm instance apply` does not create a Platform; only `opm controller install` seeds one, and not with `--crds-only` or `--skip-platform`. Until the cluster has one, every apply and diff warns the same way. See [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
 
@@ -360,4 +360,4 @@ We created a module from the standard template, checked it and rendered it on ou
 - [Your first module](/docs/authoring/your-first-module/)
 - [Publish a module](/docs/authoring/publish-a-module/)
 
-<!-- Tested end to end on 2026-10-21 with the released opm v1.0.0-beta.12 (linux-amd64 archive from the GitHub release, checksum verified; it embeds opm-controller v1.0.0-beta.9 from module 0.1.0), the templates at 1.0.4, web_app 1.0.5 (catalogs/opm v4.4.4 for the instance; the module scaffold resolves catalogs/opm v4.6.0) from GHCR, kind v0.32.0 with its default node image (kindest/node v1.36.1) and kubectl v1.36.3, in a fresh home directory, with no registry overrides. Step 9 ran with `--yes`. Every output on this page is from that run, with timestamps removed; the generated-module hashes in steps 3, 4, 5 and 7 are shortened. Steps 3 and 4 print one hash (catalogs/opm v4.6.0) and steps 5 and 7 print another (v4.4.4), because the module scaffold and web_app pin different catalog versions. The `opm instance status` shown ran about 30 seconds after the apply and showed Ready; right after an apply it can show the Deployment NotReady. web_app declares no initValues, so init prints the debugValues line in step 5; if web_app gains initValues, update that line and the values.cue listing. Re-run every step and update the outputs when the named release changes. -->
+<!-- Tested end to end on 2026-12-17 with the released opm v1.0.0-beta.19 (linux-amd64 archive from the GitHub release, checksum verified; it carries opm-controller v1.0.0-beta.13 from module 0.2.2), the templates at 1.0.7, web_app 1.1.0 on core v1, catalogs/opm v4.9.0 from GHCR, kind v0.33.0 with its default node image (Kubernetes v1.37.0) and kubectl v1.37.4, in a fresh home directory, with no registry overrides. The cluster had another name than opm-quickstart; nothing else differed from the commands on this page. Step 9 ran with `--yes`. Every output on this page is from that run, with timestamps removed; the generated-module hash in steps 3, 4, 5 and 7 is shortened. The module scaffold and web_app pin the same catalog build, so all four steps print the same hash. The `opm instance status` shown ran after the Deployment finished its rollout; right after an apply it can show the Deployment NotReady. `opm controller install --crds-only` needs no registry: it also worked with a registry that could not answer. The page names the cli and the controller through placeholders that the docs site fills; the controller module (0.2.2), the template, catalog and web_app versions in the outputs are numbers and go stale. web_app declares no initValues, so init prints the debugValues line in step 5; if web_app gains initValues, update that line and the values.cue listing. Re-run every step and update the outputs when a release that this page shows changes. -->
