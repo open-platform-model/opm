@@ -1,7 +1,7 @@
 name: Release
 
 # release-please (as the opm-release-please App) keeps a release PR open on
-# main. Merging it tags vX.Y.Z (beta line: v1.0.0-beta.N) and creates the
+# main. Merging it tags vX.Y.Z and creates the
 # GitHub Release. Release tags are immutable: nothing here moves, deletes or
 # re-creates a tag, and nobody tags by hand.
 #
