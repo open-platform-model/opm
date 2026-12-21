@@ -38,11 +38,11 @@ Read more: [Who owns an instance](/docs/concepts/who-owns-an-instance/) and [Con
 
 ## Release status
 
-OPM is in beta. The beta lines are the core schema `opmodel.dev/core@v2`, the Go library, the `opm` CLI and the controller. The library, the CLI and the controller ship versions `1.0.0-beta.N`, and core ships versions `2.0.0-beta.N`. Each beta line is on the path to a stable release.
+The Go library, the `opm` CLI and the controller are stable from version 1.0.0. They build on the core schema `opmodel.dev/core@v1`. The abstraction catalog `opmodel.dev/catalogs/opm@v4` and the published modules are stable too. All of them follow semantic versioning: a breaking change is a new major version. A breaking change of the library, the CLI or the controller comes with a migration note in the release's changelog. A core change that would force a new major of the abstraction catalog needs the maintainers' approval.
 
-A breaking change can still land during the beta. It comes with a migration note in the release's changelog, and it raises the beta number, for example from `-beta.1` to `-beta.2`. It never moves a module path to a new major version. The abstraction catalog `opmodel.dev/catalogs/opm@v4` and the published modules are already stable and follow semantic versioning: a breaking change there is a new major version. A core change that would force a new major of the abstraction catalog needs the maintainers' approval. At the stable release, each beta line drops its `-beta.N` suffix, in dependency order starting with core.
+The core schema `opmodel.dev/core@v2` is in beta. It ships versions `2.0.0-beta.N`, and the 1.0 releases do not use it.
 
-The beta is a release status, not a contract level. A resource, trait or blueprint carries its own `apiVersion` (`v1alpha1`, `v1beta1`, `v1`), which moves on its own ladder with its own promise; see the [Glossary](/docs/reference/glossary/). The controller's resources stay at `opmodel.dev/v1alpha1` until the stable release.
+A release status is not a contract level. A resource, trait or blueprint carries its own `apiVersion` (`v1alpha1`, `v1beta1`, `v1`), which moves on its own ladder with its own promise; see the [Glossary](/docs/reference/glossary/). In the 1.0 releases, the controller's resources are at `opmodel.dev/v1alpha1`.
 
 ## Where to start
 

@@ -40,7 +40,8 @@ Markdown; the only build is the docs bundle.
 
 - release-please keeps a release PR open on `main`, run as the release App. Merging it tags
   `vX.Y.Z` and creates the GitHub Release.
-- The repo is on a beta line: each release advances the beta number.
+- The repo is on the stable line from `v1.0.0` (`prerelease: false` in `release-please-config.json`):
+  a `feat` raises the minor, the other releasing types the patch, and `!` in the PR title the major.
 - `feat`, `fix`, `perf`, `revert` and `docs` release. `docs` releases here, unlike the other repos,
   because the docs are this repo's product. `chore`, `ci`, `build`, `test`, `style` and `refactor`
   never release.
