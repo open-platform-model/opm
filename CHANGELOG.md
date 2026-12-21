@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/open-platform-model/opm/compare/v1.0.0-beta.4...v1.0.0) (2026-12-21)
+
+
+### Features
+
+* release opm 1.0.0 ([#63](https://github.com/open-platform-model/opm/issues/63)) ([236494b](https://github.com/open-platform-model/opm/commit/236494b50e9e5c9868a711d58dd654416d2f024b))
+
 ## [1.0.0-beta.4](https://github.com/open-platform-model/opm/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-17)
 
 
