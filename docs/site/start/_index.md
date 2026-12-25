@@ -21,7 +21,7 @@ Open Platform Model (OPM) describes an application once, checks your settings ag
 
 {{< opm/where-things-live >}}
 
-Modules and catalogs are published to an OCI registry, the kind that holds your container images. You need no controller to start: the CLI renders on your machine and applies to the cluster. When a cluster has no platform yet, the CLI uses the catalogs that your instance names in its files. See [Deploy a module with the CLI](/docs/operating/deploy-with-the-cli/) and [Modules and instances](/docs/concepts/modules-and-instances/).
+Modules and catalogs are published to an OCI registry, the kind that holds your container images. You need no controller to start: the CLI renders on your machine and applies to the cluster. The people who run a cluster choose its platform. A new cluster has none, and you can start on it all the same. See [Deploy a module with the CLI](/docs/operating/deploy-with-the-cli/) and [Modules and instances](/docs/concepts/modules-and-instances/).
 
 ## Where to go next
 

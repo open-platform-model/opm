@@ -23,7 +23,7 @@ CUE is a language for data that checks what you write. A rule is written in the 
 }
 ```
 
-It reads: a whole number, at least 1, and 1 if you say nothing. `&` means "and", `|` means "or", and `*` marks the default.
+`&` means "and", `|` means "or", and `*` marks the default. The picture reads the line piece by piece, and tries three values:
 
 {{< opm/rule-and-value >}}
 
@@ -97,7 +97,7 @@ You know this split from storage. A PersistentVolumeClaim asks for ten gigabytes
 
 {{< opm/one-trait-any-provider >}}
 
-The comparison stops at choice. A claim can name one of several StorageClasses, while a platform has at most one provider for a trait such as `backup`. A provider is a catalog too: its transformer makes the object that the backup tool understands.
+The comparison stops at choice. A claim can name one of several StorageClasses, while a platform has at most one provider for a trait such as `backup`. The provider reaches the platform as a catalog, whose transformer makes the object that the backup tool reads.
 
 If you use Helm, a module takes the place of a chart and an instance the place of a release. A chart holds templates and writes the Kubernetes objects itself. A module has no templates, and the platform writes the objects. [OPM for Kubernetes users](/docs/start/opm-for-kubernetes-users/) compares term by term.
 
