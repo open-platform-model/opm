@@ -36,7 +36,7 @@ The circle has a hard edge. A provider module needs a platform to render on befo
 
 AWS, GCP and Kubernetes are platforms in their own right. In OPM's terms they are infrastructure: what an organisation's own platforms run on. An organisation could define one or more platforms, such as one for internal tools and one for customer-facing services, and instantiate each wherever it needs it, in a public cloud or self-hosted.
 
-Portability has a limit, and the model has to face it. A platform that offers a managed database has to get that database from somewhere on every infrastructure it runs on. OPM's answer is the one it already gives applications: the platform names the capability as a contract, and a provider on each infrastructure supplies it. This works today for a single trait, though OPM publishes no backup provider yet, so k8up and Velero here are examples:
+Portability has a limit, and the model has to face it. A platform that offers a managed database has to get that database from somewhere on every infrastructure it runs on. OPM's answer is the one it already gives applications: the platform names the capability as a contract, and a provider on each infrastructure supplies it. Kubernetes already does this for storage: an app claims a volume, and the cluster's StorageClass decides what delivers it. OPM does the same for backup today, but no backup provider is published yet, so the lower half of the picture is an example:
 
 {{< opm/one-trait-any-provider >}}
 

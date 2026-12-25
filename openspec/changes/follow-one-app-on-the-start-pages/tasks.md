@@ -6,7 +6,7 @@
 
 ## 2. The pages beside them
 
-- [ ] 2.1 Change the lines around the diagram in `docs/site/start/vision.md`
-- [ ] 2.2 Add the clause on the owner to `docs/site/start/opm-for-kubernetes-users.md`
-- [ ] 2.3 Write the rules for the start pages into `docs/STYLE.md`
-- [ ] 2.4 `task check` is green
+- [x] 2.1 Change the lines around the diagram in `docs/site/start/vision.md`
+- [x] 2.2 Add the clause on the owner to `docs/site/start/opm-for-kubernetes-users.md`
+- [x] 2.3 Write the rules for the start pages into `docs/STYLE.md`
+- [x] 2.4 `task check` is green
