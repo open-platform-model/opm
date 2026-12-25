@@ -1,0 +1,11 @@
+{
+  "plan": {
+    "outcome": "reviewed",
+    "source": "criteria",
+    "criteria": ["contract"],
+    "reason": "The order of the public pages changes. The owner reviewed the plan of this work with both pages written out, before this change folder was written from it.",
+    "result": "approve",
+    "comments": [],
+    "datetime": "2026-12-25T16:12:11Z"
+  }
+}

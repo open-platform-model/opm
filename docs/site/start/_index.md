@@ -11,7 +11,7 @@ Open Platform Model (OPM) describes an application once, checks your settings ag
 {{< opm/module-to-cluster >}}
 
 1. **An author describes the app.** The description is a module. It says what the app is made of and which settings you may change, each with a rule.
-1. **You fill in values.** You write an instance: which module, your values, a name and a namespace. A value that breaks a rule of the module is refused here, before anything reaches the cluster.
+1. **You fill in values.** You write an instance: which module, your values, a name and a namespace. A value that breaks a rule of the module is refused here, before any part of the app reaches the cluster.
 1. **The platform decides the objects.** The platform is the set of catalogs a cluster uses. Their rules turn each part of the app into Kubernetes objects, so the people who run the cluster make this choice, and not the author of the app.
 1. **It runs.** The `opm` CLI or the OPM controller applies the objects and records them in the cluster. From there on they are ordinary Kubernetes objects.
 

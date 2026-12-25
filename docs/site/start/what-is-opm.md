@@ -89,7 +89,7 @@ At render, OPM compares `web` with every transformer of the platform. The one fo
 
 ### The CLI or the controller applies them
 
-Rendering changes nothing in the cluster. `opm instance apply` applies the objects from your machine. The OPM controller does the same from inside the cluster, for an instance you write as a `ModuleInstance` resource. The CLI needs no controller, and records what it applied in a `ModuleInstance` too. Both delete what a later render no longer produces, the controller only when you allow it. An instance belongs to one of the two, never to both. See [Modules and instances](/docs/concepts/modules-and-instances/#three-ways-an-instance-reaches-a-cluster) and [Deletion and pruning](/docs/operating/deletion-and-pruning/).
+Rendering changes nothing in the cluster. `opm instance apply` applies the objects from your machine. The OPM controller does the same from inside the cluster, for an instance you write as a `ModuleInstance` resource. The CLI needs no controller, and records what it applied in a `ModuleInstance` too. Both delete what a later render no longer produces, the controller only when you allow it, and both keep volume claims unless you say otherwise. An instance belongs to one of the two, never to both. See [Modules and instances](/docs/concepts/modules-and-instances/#three-ways-an-instance-reaches-a-cluster) and [Deletion and pruning](/docs/operating/deletion-and-pruning/).
 
 ## In Kubernetes terms
 
@@ -116,5 +116,5 @@ Settings are data with rules, not text that is pasted into a template. A wrong t
 Each rule names what refuses a violation. [What enforces a rule](/docs/concepts/what-enforces-a-rule/) explains the badges.
 
 - `cue`: A value fits the rule its setting has in `#config`.
-- `kernel`: Every component matches at least one transformer, and every building block in it is handled by one, unless it is marked optional.
+- `kernel`: Every component matches at least one transformer, and every building block in it is handled by one. Only a trait can be marked optional: then the render goes on with a warning.
 - `publish`: A published version is never published again.
