@@ -1,0 +1,12 @@
+## 1. The two pages
+
+- [x] 1.1 Write `docs/site/start/_index.md` around `web_app` and `shop`
+- [x] 1.2 Write `docs/site/start/what-is-opm.md`, and place it before the Quickstart
+- [x] 1.3 `task check` is green
+
+## 2. The pages beside them
+
+- [ ] 2.1 Change the lines around the diagram in `docs/site/start/vision.md`
+- [ ] 2.2 Add the clause on the owner to `docs/site/start/opm-for-kubernetes-users.md`
+- [ ] 2.3 Write the rules for the start pages into `docs/STYLE.md`
+- [ ] 2.4 `task check` is green
