@@ -97,7 +97,7 @@ You know this split from storage. A PersistentVolumeClaim asks for ten gigabytes
 
 {{< opm/one-trait-any-provider >}}
 
-The comparison stops at choice. A claim can name one of several StorageClasses, while a platform has at most one provider for a trait such as `backup`. The provider reaches the platform as a catalog, whose transformer makes the object that the backup tool reads.
+The comparison stops at choice. A claim can name one of several StorageClasses, while a platform has at most one provider for a trait such as `backup`. A provider is a catalog whose transformer makes the object that the backup tool reads.
 
 If you use Helm, a module takes the place of a chart and an instance the place of a release. A chart holds templates and writes the Kubernetes objects itself. A module has no templates, and the platform writes the objects. [OPM for Kubernetes users](/docs/start/opm-for-kubernetes-users/) compares term by term.
 
