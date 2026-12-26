@@ -83,7 +83,7 @@ values: {
 }
 ```
 
-`opm instance init` writes the files for you. They name the module and its version, and do not copy it. One module can have many instances.
+`opm instance init` writes the files for you, with `replicas: 1`, which you change to 3. They name the module and its version, and do not copy it. One module can have many instances.
 
 ### The platform decides the objects
 

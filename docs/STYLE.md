@@ -45,7 +45,7 @@ User-facing guides follow this structure:
 "Start here" and "What OPM is" (`docs/site/start/`) are for a reader who runs Kubernetes and has never used OPM, CUE or Helm.
 
 - Both follow one app: the published module `web_app`, deployed as `shop` with three replicas, as in the Quickstart. Another app belongs on a later page.
-- CUE on these pages stands in the published module or in what `opm instance init` writes. Mark left-out lines with `// ...`.
+- CUE on these pages stands in the published module or in what `opm instance init` writes, apart from a value the reader changes, such as the three replicas. Mark left-out lines with `// ...`.
 - "What OPM is" has at most 1,200 words, code included. A detail goes to the Concepts page about it, and "What OPM is" links there.
 - "What OPM is" comes before the Quickstart in the menu, because it explains the rule that the Quickstart shows.
 - First say what OPM does, then what it is like in Kubernetes. "Start here" does not name Helm.
