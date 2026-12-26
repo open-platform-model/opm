@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/open-platform-model/opm/compare/v1.0.0...v1.1.0) (2026-12-26)
+
+
+### Features
+
+* **site:** start the quickstart with catalog 5 ([#66](https://github.com/open-platform-model/opm/issues/66)) ([96d966e](https://github.com/open-platform-model/opm/commit/96d966ef566343e59b63078cc0e9edc9b61d5c9c))
+
 ## [1.0.0](https://github.com/open-platform-model/opm/compare/v1.0.0-beta.4...v1.0.0) (2026-12-21)
 
 
