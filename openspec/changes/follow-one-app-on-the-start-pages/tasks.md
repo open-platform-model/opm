@@ -16,6 +16,7 @@ Evidence: none
 - [x] 2.2 Add the clause on the owner to `docs/site/start/opm-for-kubernetes-users.md`
 - [x] 2.3 Write the rules for the start pages into `docs/STYLE.md`
 - [x] 2.4 `task check` is green
+- [x] 2.5 Correct the two statements that the new Concepts pages contradict
 
 ## 3. The docs tool
 

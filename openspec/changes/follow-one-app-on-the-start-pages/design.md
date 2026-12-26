@@ -11,7 +11,7 @@ The site draws nine new diagrams that follow one app. The pages were written aro
 
 **Non-Goals:**
 
-- The Quickstart, "What OPM does not do" and the glossary do not change.
+- The Quickstart, and "What OPM does not do" do not change. The glossary changes only where it contradicts the new Concepts pages.
 
 ## Decisions
 
