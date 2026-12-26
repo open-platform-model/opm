@@ -38,7 +38,7 @@ Read more: [Who owns an instance](/docs/concepts/who-owns-an-instance/) and [Con
 
 ## Release status
 
-The Go library, the `opm` CLI and the controller are stable from version 1.0.0. They build on the core schema `opmodel.dev/core@v1`. The abstraction catalog `opmodel.dev/catalogs/opm@v4` and the published modules are stable too. All of them follow semantic versioning: a breaking change is a new major version. A breaking change of the library, the CLI or the controller comes with a migration note in the release's changelog. A core change that would force a new major of the abstraction catalog needs the maintainers' approval.
+The Go library, the `opm` CLI and the controller are stable from version 1.0.0. They build on the core schema `opmodel.dev/core@v1`. The abstraction catalog and the published modules are stable too. The catalog has two majors that get releases: `opmodel.dev/catalogs/opm@v5`, which new modules use, and `opmodel.dev/catalogs/opm@v4`, for modules that have not moved yet. See [Move to catalog 5](/docs/authoring/move-to-catalog-5/). All of them follow semantic versioning: a breaking change is a new major version. A breaking change of the library, the CLI or the controller comes with a migration note in the release's changelog. A core change that would force a new major of the abstraction catalog needs the maintainers' approval.
 
 The core schema `opmodel.dev/core@v2` is in beta. It ships versions `2.0.0-beta.N`, and the 1.0 releases do not use it.
 

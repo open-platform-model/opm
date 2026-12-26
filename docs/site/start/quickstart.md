@@ -48,7 +48,7 @@ cd hello
 The output of the first command should look similar to this:
 
 ```text
-Scaffolded example.com/modules/hello@v0 from opmodel.dev/templates/standard@v1 v1.0.7
+Scaffolded example.com/modules/hello@v0 from opmodel.dev/templates/standard@v2 v2.0.0
 
 hello/                        Module directory
   components.cue
@@ -56,8 +56,12 @@ hello/                        Module directory
   identity/identity.cue
   module.cue
 
+This module uses catalog 5 (opmodel.dev/catalogs/opm@v5): the Platform of your cluster must have it.
+
 Validate it:  opm module vet hello
 ```
+
+A module takes its building blocks from a catalog, and new modules use catalog 5. The note about the Platform does not concern this quickstart, because its cluster has no Platform. See [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
 
 The standard template holds one component, `web`: a web server with an exposed port. `module.cue` holds the configuration schema, the settings an instance can change, each with a type and a default:
 
@@ -98,10 +102,10 @@ INFO m:hello: ✔ Version matches path major        0.1.0
 INFO m:hello: ✔ Values satisfy #config            debugValues
 INFO m:hello: ✔ Module config valid
 INFO Building synthetic instance "hello-debug" for module "hello"
-INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.9.0
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.9.0
-INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.9.0
+INFO platform: module deps (opmodel.dev/catalogs/opm@v5 v5.0.0; generated module /home/you/.opm/cache/platforms/d75514d7…)
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@5.0.0
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@5.0.0
+INFO m:hello-debug: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@5.0.0
 INFO m:hello: r:Deployment/default/hello-debug-web              ✓ valid
 INFO m:hello: r:Service/default/hello-debug-web                 ✓ valid
 INFO m:hello: ✔ Module valid (2 resources)
@@ -119,7 +123,7 @@ The output should look similar to this, shortened:
 
 ```text
 INFO Building synthetic instance "hello-debug" for module "hello"
-INFO platform: module deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
+INFO platform: module deps (opmodel.dev/catalogs/opm@v5 v5.0.0; generated module /home/you/.opm/cache/platforms/d75514d7…)
 ...
 apiVersion: v1
 kind: Service
@@ -157,7 +161,7 @@ opm instance init shop opmodel.dev/modules/web_app -n default
 The output should look similar to this:
 
 ```text
-INFO Resolved opmodel.dev/modules/web_app -> v1 1.1.0 (highest major on core v1)
+INFO Resolved opmodel.dev/modules/web_app -> v1 1.2.0 (highest major on core v1)
 Values template: debugValues (module declares no initValues; review before deploying)
 Initialized instance shop/
   cue.mod/module.cue
@@ -195,10 +199,10 @@ opm instance vet shop/instance.cue
 The output should look similar to this:
 
 ```text
-INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@4.9.0
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@4.9.0
-INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@4.9.0
+INFO platform: instance deps (opmodel.dev/catalogs/opm@v5 v5.0.0; generated module /home/you/.opm/cache/platforms/d75514d7…)
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/deployment-transformer@5.0.0
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/hpa-transformer@5.0.0
+INFO m:shop: ▸ web ← opmodel.dev/catalogs/opm/transformers/service-transformer@5.0.0
 INFO m:shop: r:Deployment/default/shop-web                     ✓ valid
 INFO m:shop: r:Service/default/shop-web                        ✓ valid
 INFO m:shop: ✔ Instance valid (2 resources)
@@ -240,7 +244,7 @@ The output should look similar to this, shortened:
 
 ```text
 WARN cluster Platform not used (no Platform CR in the cluster) — rendering against the instance's own deps
-INFO platform: instance deps (opmodel.dev/catalogs/opm@v4 v4.9.0; generated module /home/you/.opm/cache/platforms/45deafca…)
+INFO platform: instance deps (opmodel.dev/catalogs/opm@v5 v5.0.0; generated module /home/you/.opm/cache/platforms/d75514d7…)
 ...
 INFO m:shop: applying 2 resources
 INFO m:shop: r:Service/default/shop-web                        + created
@@ -259,7 +263,7 @@ The output should look similar to this:
 
 ```text
 Instance:    shop
-Version:    v1.1.0
+Version:    v1.2.0
 Owner:      cli
 Namespace:  default
 Status:     Ready
@@ -285,12 +289,11 @@ opm instance vet shop/instance.cue
 The output should look similar to this, shortened:
 
 ```text
-ERRO render failed: 2 issues
-...
-invalid value 0 (out of bound >=1)
-  values.unifiedModule.#components.web.spec.statelessWorkload.scaling.count
-    > module.cue:40:18
-    > values.cue:11:15
+ERRO render failed: 1 issue
+
+values.replicas: 0 is out of bounds, want >=1
+    > shop/values.cue:11:15
+    > opmodel.dev/modules/web_app@v1.2.0 module.cue:40:25
 ```
 
 The module's configuration schema allows one replica or more, so `opm` refuses the value before anything reaches the cluster.
@@ -344,7 +347,7 @@ The output of the first command should look similar to this:
 INFO m:shop: deleting resources in namespace "default"
 INFO m:shop: r:Deployment/default/shop-web                     - deleted
 INFO m:shop: r:Service/default/shop-web                        - deleted
-INFO m:shop: all resources have been deleted
+INFO m:shop: the cluster accepted the delete of every resource; one with a finalizer stays until that finalizer is removed
 ✔ Instance deleted
 ```
 
@@ -360,4 +363,4 @@ We created a module from the standard template, checked it and rendered it on ou
 - [Your first module](/docs/authoring/your-first-module/)
 - [Publish a module](/docs/authoring/publish-a-module/)
 
-<!-- Tested end to end on 2026-12-17 with the released opm v1.0.0-beta.19 (linux-amd64 archive from the GitHub release, checksum verified; it carries opm-controller v1.0.0-beta.13 from module 0.2.2), the templates at 1.0.7, web_app 1.1.0 on core v1, catalogs/opm v4.9.0 from GHCR, kind v0.33.0 with its default node image (Kubernetes v1.37.0) and kubectl v1.37.4, in a fresh home directory, with no registry overrides. The cluster had another name than opm-quickstart; nothing else differed from the commands on this page. Step 9 ran with `--yes`. Run again on 2026-12-21 with the released opm v1.0.0 (it carries opm-controller v1.0.0 from module 1.0.0), the same template, web_app and catalog versions, kind v0.33.0 (Kubernetes v1.37.0) and kubectl v1.38.0, in a fresh home directory, with no registry overrides, on a cluster that already ran the full controller and had a Platform. Every step passed. Because of that cluster, step 6 printed `= unchanged` for each CRD, and steps 5 and 7 rendered against the cluster Platform, so step 7 printed no `WARN cluster Platform not used` line. Steps 6 and 9 did not create or delete the cluster. Every output on this page is from the run of 2026-12-17, with timestamps removed; the generated-module hash in steps 3, 4, 5 and 7 is shortened. The module scaffold and web_app pin the same catalog build, so all four steps print the same hash. The `opm instance status` shown ran after the Deployment finished its rollout; right after an apply it can show the Deployment NotReady, and then it exits 2. `opm controller install --crds-only` needs no registry: it also worked with a registry that could not answer. The page names the cli, the controller and the controller module through placeholders that the docs site fills; the template, catalog and web_app versions in the outputs are numbers and go stale. web_app declares no initValues, so init prints the debugValues line in step 5; if web_app gains initValues, update that line and the values.cue listing. Re-run every step and update the outputs when a release that this page shows changes. -->
+<!-- Tested end to end on 2026-12-17 with the released opm v1.0.0-beta.19 (linux-amd64 archive from the GitHub release, checksum verified; it carries opm-controller v1.0.0-beta.13 from module 0.2.2), the templates at 1.0.7, web_app 1.1.0 on core v1, catalogs/opm v4.9.0 from GHCR, kind v0.33.0 with its default node image (Kubernetes v1.37.0) and kubectl v1.37.4, in a fresh home directory, with no registry overrides. The cluster had another name than opm-quickstart; nothing else differed from the commands on this page. Step 9 ran with `--yes`. Run again on 2026-12-21 with the released opm v1.0.0 (it carries opm-controller v1.0.0 from module 1.0.0), the same template, web_app and catalog versions, kind v0.33.0 (Kubernetes v1.37.0) and kubectl v1.38.0, in a fresh home directory, with no registry overrides, on a cluster that already ran the full controller and had a Platform. Every step passed. Because of that cluster, step 6 printed `= unchanged` for each CRD, and steps 5 and 7 rendered against the cluster Platform, so step 7 printed no `WARN cluster Platform not used` line. Steps 6 and 9 did not create or delete the cluster. Run again on 2026-12-26 with the released opm v1.6.0 (it carries opm-controller v1.6.0 from module 1.6.0), the standard template at 2.0.0, web_app 1.2.0, catalogs/opm v5.0.0, kind with Kubernetes v1.37.0, in a fresh home directory, with no registry overrides, on a cluster that the page creates and deletes. Every step passed. Every output on this page is from that run, with timestamps removed; the generated-module hash in steps 3, 4, 5 and 7 is shortened. The module scaffold and web_app pin the same catalog build, so all four steps print the same hash. The `opm instance status` shown ran after the Deployment finished its rollout; right after an apply it can show the Deployment NotReady, and then it exits 2. `opm controller install --crds-only` needs no registry: it also worked with a registry that could not answer. The page names the cli, the controller and the controller module through placeholders that the docs site fills; the template, catalog and web_app versions in the outputs are numbers and go stale. web_app declares no initValues, so init prints the debugValues line in step 5; if web_app gains initValues, update that line and the values.cue listing. Re-run every step and update the outputs when a release that this page shows changes. -->

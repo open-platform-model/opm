@@ -81,7 +81,7 @@ For more, see [Components and blueprints](/docs/concepts/components-and-blueprin
 
 A catalog is a versioned CUE module that publishes these parts. It lists the resources, traits and blueprints it defines. It also carries transformers. A transformer turns a component into Kubernetes objects. The deployment transformer turns a stateless workload into a Deployment, and the service transformer turns an exposed port into a Service.
 
-OPM publishes one catalog, `opmodel.dev/catalogs/opm@v4`. It holds the abstractions, such as the stateless workload and the expose trait.
+OPM publishes one catalog, `opmodel.dev/catalogs/opm`. It holds the abstractions, such as the stateless workload and the expose trait. New modules use its major 5, and a platform can serve major 4 beside it.
 
 For more, see [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
 
