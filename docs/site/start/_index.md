@@ -12,7 +12,7 @@ Open Platform Model (OPM) describes an application once, checks your settings ag
 
 1. **An author describes the app.** The description is a module. It says what the app is made of and which settings you may change, each with a rule.
 1. **You fill in values.** You write an instance: which module, your values, a name and a namespace. A value that breaks a rule of the module is refused here, before any part of the app reaches the cluster.
-1. **The platform decides the objects.** The platform is the set of catalogs a cluster uses. Their rules turn each part of the app into Kubernetes objects, so the people who run the cluster make this choice, and not the author of the app.
+1. **The platform decides the objects.** The platform is the set of catalogs a cluster uses. Their rules turn each part of the app into Kubernetes objects, so the people who run the cluster make this choice.
 1. **It runs.** The `opm` CLI or the OPM controller applies the objects and records them in the cluster. From there on they are ordinary Kubernetes objects.
 
 [What OPM is](/docs/start/what-is-opm/) explains each step.
@@ -21,7 +21,7 @@ Open Platform Model (OPM) describes an application once, checks your settings ag
 
 {{< opm/where-things-live >}}
 
-Modules and catalogs are published to an OCI registry, the kind that holds your container images. You need no controller to start: the CLI renders on your machine and applies to the cluster. The people who run a cluster choose its platform. A new cluster has none, and you can start on it all the same. See [Deploy a module with the CLI](/docs/operating/deploy-with-the-cli/) and [Modules and instances](/docs/concepts/modules-and-instances/).
+Modules and catalogs are published to an OCI registry, the kind that holds your container images. You need no controller to start: the CLI renders on your machine and applies to the cluster. To apply, the cluster needs one thing from OPM, the `ModuleInstance` CRD, where the CLI records what it applied (`opm controller install --crds-only`). The people who run a cluster choose its platform. A new cluster has none, and you can start on it all the same. See [Deploy a module with the CLI](/docs/operating/deploy-with-the-cli/) and [Modules and instances](/docs/concepts/modules-and-instances/).
 
 ## Where to go next
 

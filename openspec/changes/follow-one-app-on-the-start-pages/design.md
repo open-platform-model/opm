@@ -20,6 +20,10 @@ The site draws nine new diagrams that follow one app. The pages were written aro
 - **"What enforces this" lists only rules that the page states.** The others stand on the Concepts pages.
 - **Links to the Concepts pages name the page, not a heading,** except "Three ways an instance reaches a cluster" on "Modules and instances".
 
+## Libraries
+
+Settled at architecture design. No library is added. docs-kit, the tool that builds the docs bundle, moves from v0.13.0 to v0.15.0 in `.opm-docs-version` and in each `publish.yml` reference in `.github/workflows/`, because 0.15.0 is the first release that knows the diagram `rule-and-value`.
+
 ## Risks / Trade-offs
 
 - [The page grows back] -> `docs/STYLE.md` holds the limit and says where details go.
