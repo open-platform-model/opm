@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/open-platform-model/opm/compare/v1.1.0...v1.1.1) (2026-12-27)
+
+
+### Documentation
+
+* **site:** follow one app on the start pages ([#70](https://github.com/open-platform-model/opm/issues/70)) ([1685086](https://github.com/open-platform-model/opm/commit/16850860799b4f91c9622457d1d615735746df1e))
+
 ## [1.1.0](https://github.com/open-platform-model/opm/compare/v1.0.0...v1.1.0) (2026-12-26)
 
 
