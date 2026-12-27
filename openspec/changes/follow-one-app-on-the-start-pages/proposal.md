@@ -20,7 +20,7 @@
 
 ## Impact
 
-Readers of the public site, in every version that takes the 1.0 line of this repo. The commit type is `docs`, which releases a patch. It must not be `feat`: that would leave the 1.0 line, and no site version would show the pages.
+Readers of the public site, in version 1.6 of the site and later. The owner decided that the versions 1.0 to 1.5, which take the 1.0 line of this repo, keep the old pages. The commit type is `docs`, which releases a patch in the 1.1 line. It must not be `feat`: that would open the line 1.2, which no site version takes yet.
 
 Details that leave "What OPM is" stand on the Concepts pages in `core` and on "OPM for Kubernetes users". The site must run docs-kit v0.15.0 and draw the new diagrams before this merges. The released edition of `core` must also hold the written Concepts pages, or the links and the moved details lead to empty pages.
 

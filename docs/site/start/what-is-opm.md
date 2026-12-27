@@ -61,7 +61,7 @@ No value overrides another: two different values for one setting are an error, w
 
 `bp.#StatelessWorkload` and `tr.#Expose` are building blocks from a catalog. `bp` and `tr` are the short names under which the file imports the catalog's blueprints and traits, and `#` marks a definition. The first block says that `web` is a workload that keeps no state, the second that its port is reachable. The component names no Deployment and no Service.
 
-A module is published to an OCI registry under a path and a version, such as `opmodel.dev/modules/web_app@v1` and `1.1.0`. A published version never changes. See [Modules and instances](/docs/concepts/modules-and-instances/), [Components and blueprints](/docs/concepts/components-and-blueprints/) and [Resources and traits](/docs/concepts/resources-and-traits/).
+A module is published to an OCI registry under a path and a version, such as `opmodel.dev/modules/web_app@v1` and `1.2.0`. A published version never changes. See [Modules and instances](/docs/concepts/modules-and-instances/), [Components and blueprints](/docs/concepts/components-and-blueprints/) and [Resources and traits](/docs/concepts/resources-and-traits/).
 
 ### An instance holds your values
 
@@ -87,7 +87,7 @@ values: {
 
 ### The platform decides the objects
 
-A catalog publishes the building blocks, and with them the transformers: rules that turn a component into Kubernetes objects. A platform is the set of catalogs a cluster uses, each at a fixed version.
+A catalog publishes the building blocks, and with them the transformers: rules that turn a component into Kubernetes objects. A platform is the set of catalogs a cluster uses, each at a fixed version. OPM publishes one catalog, `opmodel.dev/catalogs/opm`. New modules use its major 5, and a platform can hold major 4 beside it, for modules that have not moved yet.
 
 At render, OPM compares `web` with every transformer of the platform. The one for stateless workloads makes a Deployment, the one for exposed ports makes a Service, and both are named `shop-web`. If nothing on the platform can handle the container, the render fails and says so. A trait such as `expose` is different: the catalog marks it optional, so without a transformer for it the render goes on with a warning, and there is no Service. See [How matching works](/docs/concepts/how-matching-works/) and [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
 

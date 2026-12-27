@@ -34,4 +34,4 @@ Modules and catalogs are published to an OCI registry, the kind that holds your 
 
 ## Release status
 
-The library, the `opm` CLI and the controller are stable from version 1.0.0, and the catalog and the published modules are stable too. They follow semantic versioning, so a breaking change is a new major version, except for a part of the catalog marked alpha, such as `backup`, which can change in any release. The next core schema, `opmodel.dev/core@v2`, is in beta, and the 1.0 releases do not use it.
+The library, the `opm` CLI, the controller, the catalog and the published modules are stable and follow semantic versioning: a breaking change is a new major version, except in a part of the catalog marked alpha, such as `backup`, which can change in any release. The catalog gets releases at two majors, `opmodel.dev/catalogs/opm@v5` for new modules and `opmodel.dev/catalogs/opm@v4` for modules that have not moved yet (see [Move to catalog 5](/docs/authoring/move-to-catalog-5/)). The next core schema, `opmodel.dev/core@v2`, is in beta, and the stable releases do not use it.
