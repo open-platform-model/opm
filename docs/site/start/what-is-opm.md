@@ -83,7 +83,7 @@ values: {
 }
 ```
 
-`opm instance init` writes the files for you, with `replicas: 1`, which you change to 3. They name the module and its version, and do not copy it. One module can have many instances.
+`opm instance init` writes the files for you. `values.cue` holds the values, with `replicas: 1`, which you change to 3. `cue.mod/module.cue` holds the version of the module. The module itself is not copied, and one module can have many instances.
 
 ### The platform decides the objects
 
@@ -93,7 +93,7 @@ At render, OPM compares `web` with every transformer of the platform. The one fo
 
 ### The CLI or the controller applies them
 
-Rendering changes nothing in the cluster. `opm instance apply` applies the objects from your machine. The OPM controller does the same from inside the cluster, for an instance you write as a `ModuleInstance` resource. The CLI needs no controller, and records what it applied in a `ModuleInstance` too. Both delete what a later render no longer produces, the controller only when you allow it, and both keep volume claims by default. Neither deletes a Namespace or a CRD. An instance belongs to one of the two, never to both. See [Modules and instances](/docs/concepts/modules-and-instances/#three-ways-an-instance-reaches-a-cluster) and [Deletion and pruning](/docs/operating/deletion-and-pruning/).
+Rendering changes nothing in the cluster, and `opm instance build` shows you the objects. `opm instance apply` applies the objects from your machine. The OPM controller does the same from inside the cluster, for an instance you write as a `ModuleInstance` resource. The CLI needs no controller, and records what it applied in a `ModuleInstance` too. Both delete what a later render no longer produces, the controller only when you allow it, and both keep volume claims by default. Neither deletes a Namespace or a CRD. An instance belongs to one of the two, never to both. See [Modules and instances](/docs/concepts/modules-and-instances/#three-ways-an-instance-reaches-a-cluster) and [Deletion and pruning](/docs/operating/deletion-and-pruning/).
 
 ## In Kubernetes terms
 
@@ -109,7 +109,7 @@ If you use Helm, a module takes the place of a chart and an instance the place o
 
 ### Authors and platform teams change different things
 
-The author of an app knows what it needs. The team that runs the cluster knows how such a need is met there. When that team changes how a stateless workload becomes objects, it changes one transformer, and no module has to change. The same module can therefore become different objects on two platforms. See [The application model and the platform model](/docs/concepts/application-and-platform-models/).
+The author of an app knows what it needs. The team that runs the cluster knows how such a need is met there. When the platform changes how a stateless workload becomes objects, no module has to change. The same module can therefore become different objects on two platforms. See [The application model and the platform model](/docs/concepts/application-and-platform-models/).
 
 ### Mistakes show up before the cluster sees them
 
@@ -117,7 +117,7 @@ Settings are data with rules, not text that is pasted into a template. A wrong t
 
 ## What enforces this
 
-Each rule names what refuses a violation. [What enforces a rule](/docs/concepts/what-enforces-a-rule/) explains the badges.
+Each rule names what refuses a violation. `cue` is the CUE language itself, `kernel` is the part of OPM that renders, in the CLI and in the controller, and `publish` is the command that publishes a module or a catalog.
 
 - `cue`: A value fits the rule its setting has in `#config`.
 - `kernel`: Every component matches at least one transformer, and every resource and trait in it is handled by one. A trait that is marked optional, as most in the opm catalog are, only warns.
