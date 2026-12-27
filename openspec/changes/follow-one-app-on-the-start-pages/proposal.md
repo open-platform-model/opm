@@ -8,7 +8,7 @@
 - `docs/site/start/what-is-opm.md`: explains the same app in less than 1,200 words, begins with the one idea of CUE that a reader needs, and moves before the Quickstart in the menu. Its address stays.
 - `docs/site/start/vision.md`: the lines around the diagram say that the backup half is an example.
 - `docs/site/start/opm-for-kubernetes-users.md`: the row "Owner" says that nothing refuses a change made with kubectl.
-- `docs/site/start/opm-for-kubernetes-users.md` and `docs/site/reference/glossary.md`: two old statements that the new Concepts pages contradict are corrected (a misspelled value in an instance package is refused; `init` writes `package instance`).
+- `docs/site/start/opm-for-kubernetes-users.md` and `docs/site/reference/glossary.md`: two old statements that the new Concepts pages contradict are corrected (a misspelled value in an instance package is refused; `init` writes `package instance`). Their examples name catalog 5.
 - `docs/STYLE.md`: the rules that keep the start pages this way.
 - `.opm-docs-version` and the docs-kit references in `.github/workflows/`: v0.15.0, the first release that knows the diagram `rule-and-value`.
 
