@@ -59,7 +59,7 @@ No value overrides another: two different values for one setting are an error, w
 }
 ```
 
-`bp.#StatelessWorkload` and `tr.#Expose` are building blocks from a catalog. `bp` and `tr` are the short names under which the file imports the catalog's blueprints and traits, and `#` marks a definition. The first block says that `web` is a workload that keeps no state, the second that its port is reachable. The component names no Deployment and no Service.
+`bp.#StatelessWorkload` and `tr.#Expose` are building blocks from a catalog. `bp` and `tr` are the short names under which the file imports the catalog's blueprints and traits, and `#` marks a definition. The first block says that `web` is a workload that keeps no state, the second that its port is reachable. The component asks for no Deployment and no Service.
 
 A module is published to an OCI registry under a path and a version, such as `opmodel.dev/modules/web_app@v1` and `1.2.0`. A published version never changes. See [Modules and instances](/docs/concepts/modules-and-instances/), [Components and blueprints](/docs/concepts/components-and-blueprints/) and [Resources and traits](/docs/concepts/resources-and-traits/).
 
