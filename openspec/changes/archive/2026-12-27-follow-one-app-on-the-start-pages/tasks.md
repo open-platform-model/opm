@@ -17,6 +17,7 @@ Evidence: none
 - [x] 2.3 Write the rules for the start pages into `docs/STYLE.md`
 - [x] 2.4 `task check` is green
 - [x] 2.5 Correct the two statements that the new Concepts pages contradict
+- [x] 2.6 Name catalog 5 in the examples of the glossary and of `docs/site/start/opm-for-kubernetes-users.md`, and correct the row "Colliding contract"
 
 ## 3. The docs tool
 
