@@ -89,7 +89,7 @@ values: {
 
 A catalog publishes the building blocks, and with them the transformers: rules that turn a component into Kubernetes objects. A platform is the set of catalogs a cluster uses, each at a fixed version. OPM publishes one catalog, `opmodel.dev/catalogs/opm`. New modules use its major 5, and a platform can hold major 4 beside it, for modules that have not moved yet.
 
-At render, OPM compares `web` with every transformer of the platform. The one for stateless workloads makes a Deployment, the one for exposed ports makes a Service, and both are named `shop-web`. If nothing on the platform can handle the container, the render fails and says so. A trait such as `expose` is different: the catalog marks it optional, so without a transformer for it the render goes on with a warning, and there is no Service. See [How matching works](/docs/concepts/how-matching-works/) and [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
+At render, OPM compares `web` with every transformer of the platform. The one for stateless workloads makes a Deployment, the one for exposed ports makes a Service, and both are named `shop-web`. If no transformer fits `web`, the render fails and says so. A trait such as `expose` is different: the catalog marks it optional, so without a transformer for it the render goes on with a warning, and there is no Service. See [How matching works](/docs/concepts/how-matching-works/) and [Platforms and catalogs](/docs/concepts/platforms-and-catalogs/).
 
 ### The CLI or the controller applies them
 
