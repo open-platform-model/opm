@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/open-platform-model/opm/compare/v1.1.1...v1.1.2) (2026-12-28)
+
+
+### Documentation
+
+* **site:** correct what OPM does not do for release 1.6.0 ([#72](https://github.com/open-platform-model/opm/issues/72)) ([9a66d10](https://github.com/open-platform-model/opm/commit/9a66d103ac28d99aa580769ea6831230095cdfc7))
+
 ## [1.1.1](https://github.com/open-platform-model/opm/compare/v1.1.0...v1.1.1) (2026-12-27)
 
 
