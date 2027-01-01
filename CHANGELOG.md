@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/open-platform-model/opm/compare/v1.1.2...v1.2.0) (2027-01-01)
+
+
+### Features
+
+* **site:** say how one object is kept when its instance is deleted ([#74](https://github.com/open-platform-model/opm/issues/74)) ([35e1ae3](https://github.com/open-platform-model/opm/commit/35e1ae3658eab1018015fec6f9b19db7b02823a3))
+
 ## [1.1.2](https://github.com/open-platform-model/opm/compare/v1.1.1...v1.1.2) (2026-12-28)
 
 
