@@ -39,11 +39,15 @@ This page lists each Open Platform Model (OPM) term a Kubernetes or Helm user me
 
 ## Where the keep mark holds
 
-- **On the object, with `kubectl annotate`.** The mark stays at later applies, also where the module writes `"false"`, and only a person takes it off. If the object has the mark already, `kubectl` adds nothing, and the mark stays the module's.
+- **On the object, with `kubectl annotate`.** The mark stays at later applies, also where the module writes `"false"`. Only a person takes it off, with one exception: when a new version changes a finished Job, OPM replaces the Job, and your mark is gone. If the object has the mark already, `kubectl` adds nothing, and a later version of the module can take the mark off.
 - **In the module, on an object in the `objects` resource.** The mark holds for that object.
-- **In the module, in a component's `metadata.annotations`.** The mark reaches most objects that transformers make, such as a Deployment. It does not reach the objects in the component's `objects` resource, and OPM does not say so.
+- **In the module, in a component's `metadata.annotations`.** The mark reaches most objects that transformers make, such as a Deployment. It does not reach the objects in the component's `objects` resource.
 - **In an instance package.** The mark holds while the CLI owns the instance, and in a `ModulePackage`. A `ModuleInstance` does not record it, so a controller that becomes the owner takes it off. Before you change the owner, take the mark out of the package, run `opm instance apply`, and annotate each object with `kubectl`.
-- **In the metadata of the module or the instance.** The mark does nothing, and OPM does not say so.
+- **In the metadata of the module or the instance.** The mark does nothing.
+
+An apply does not tell you that a mark missed an object or was taken off. `opm instance delete --dry-run` names the objects that are marked to stay.
+
+The mark binds only OPM, from version 1.7.0 of `opm` and of the controller. `kubectl delete` still deletes a marked object, and deleting its Namespace does too. Kubernetes deletes a PersistentVolumeClaim together with the object that owns it, marked or not. To keep the disk of a database that an operator runs, mark the object that the operator reads, not the claim.
 
 [Mark an object to stay](/docs/diagnostics/kept-volume-claims/#mark-an-object-to-stay) has the steps and the limits for the CLI, and [Mark an object so that it stays](/docs/operating/deletion-and-pruning/#mark-an-object-so-that-it-stays) those for the controller.
 
