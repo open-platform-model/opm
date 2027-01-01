@@ -39,7 +39,7 @@ This page lists each Open Platform Model (OPM) term a Kubernetes or Helm user me
 
 ## Where the keep mark holds
 
-- **On the object, with `kubectl annotate`.** The mark stays at later applies, also where the module writes `"false"`. Only a person takes it off, with one exception: when a new version changes a finished Job, OPM replaces the Job, and your mark is gone. If the object has the mark already, `kubectl` adds nothing, and a later version of the module can take the mark off.
+- **On the object, with `kubectl annotate`.** The mark stays at later applies, also where the module writes `"false"`. Only a person takes it off, with rare exceptions. One is a finished Job: when a new version changes it, OPM replaces the Job, and your mark is gone. If the object has the mark already, `kubectl` adds nothing, and a later version of the module can take the mark off.
 - **In the module, on an object in the `objects` resource.** The mark holds for that object.
 - **In the module, in a component's `metadata.annotations`.** The mark reaches most objects that transformers make, such as a Deployment. It does not reach the objects in the component's `objects` resource.
 - **In an instance package.** The mark holds while the CLI owns the instance, and in a `ModulePackage`. A `ModuleInstance` does not record it, so a controller that becomes the owner takes it off. Before you change the owner, take the mark out of the package, run `opm instance apply`, and annotate each object with `kubectl`.
