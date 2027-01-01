@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/open-platform-model/opm/compare/v1.2.0...v1.3.0) (2027-01-01)
+
+
+### Features
+
+* **site:** name the namespace annotations beside spec.prune ([#76](https://github.com/open-platform-model/opm/issues/76)) ([94074b3](https://github.com/open-platform-model/opm/commit/94074b3ddbf1e8fc94ebfee509eddc454ae68fe3))
+
 ## [1.2.0](https://github.com/open-platform-model/opm/compare/v1.1.2...v1.2.0) (2027-01-01)
 
 
