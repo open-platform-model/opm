@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/open-platform-model/opm/compare/v1.3.0...v1.4.0) (2027-01-02)
+
+
+### Features
+
+* **site:** say that OPM waits until an app works and undoes hand edits ([#78](https://github.com/open-platform-model/opm/issues/78)) ([c6269ca](https://github.com/open-platform-model/opm/commit/c6269caa869d6b93164c60f72134b82caec992c0))
+
 ## [1.3.0](https://github.com/open-platform-model/opm/compare/v1.2.0...v1.3.0) (2027-01-01)
 
 
